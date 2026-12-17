@@ -61,6 +61,8 @@ header a:hover { color: #FFB3B5; }
 .start { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 26px 56px; min-height: clamp(560px, 54vw, 800px); padding-block: 130px clamp(36px, 4.5vw, 64px); }
 .start h1 { flex: 999 1 min(100%, 6.3em); max-width: 8em; font-size: clamp(48px, 9vw, 122px); }
 .start > div { flex: 1 1 280px; display: grid; gap: 22px; max-width: 440px; font-size: 19px; line-height: 1.5; }
+.luta { position: absolute; z-index: 3; left: var(--sida); top: 352px; min-height: 44px; padding: 0 14px; border: 1px solid rgb(255 255 255 / .7); border-radius: 22px; background: rgb(24 33 82 / .85); color: #fff; font: 600 15px var(--brod); cursor: pointer; }
+.luta[hidden] { display: none; }
 .hero .knapp.ram { border-color: #fff; color: #fff; }
 .hero .knapp.ram:hover { background: #fff; color: var(--marin); }
 .knappar { display: flex; flex-wrap: wrap; gap: 12px; }

@@ -93,12 +93,46 @@
     rita();
     ram = Math.abs(mal.x - nu.x) + Math.abs(mal.y - nu.y) > .02 ? requestAnimationFrame(folj) : 0;
   };
+  const sikta = (x, y) => {
+    mal = { x, y };
+    if (klar && !ram) ram = requestAnimationFrame(folj);
+  };
   hero.addEventListener('pointermove', (e) => {
     if (!klar || e.pointerType !== 'mouse') return;
     const r = hero.getBoundingClientRect();
-    mal = { x: ((e.clientX - r.left) / r.width - .5) * 36, y: ((e.clientY - r.top) / r.height - .5) * 14 };
-    if (!ram) ram = requestAnimationFrame(folj);
+    sikta(((e.clientX - r.left) / r.width - .5) * 36, ((e.clientY - r.top) / r.height - .5) * 14);
   });
+
+  // På telefonen följer siktet hur man lutar den. Läget när man börjar räknas som mitten
+  const knapp = hero.querySelector('.luta');
+  let noll = null;
+  const grans = (v) => Math.max(-1, Math.min(1, v));
+  const luta = (e) => {
+    if (e.beta === null || e.gamma === null) return;
+    knapp.hidden = true;
+    const vinkel = screen.orientation?.angle ?? window.orientation ?? 0;
+    const [x, y] = vinkel === 90 ? [e.beta, -e.gamma] : vinkel === 270 || vinkel === -90 ? [-e.beta, e.gamma] : [e.gamma, e.beta];
+    if (!klar || !noll || Math.abs(x - noll.x) > 70 || Math.abs(y - noll.y) > 70) { noll = { x, y }; return; }
+    // Mitten flyttar sig sakta med, så att siktet inte fastnar i kanten
+    noll.x += (x - noll.x) * .004;
+    noll.y += (y - noll.y) * .004;
+    sikta(grans((x - noll.x) / 22) * 30, grans((y - noll.y) / 22) * 6);
+  };
+  const lyssna = () => {
+    removeEventListener('deviceorientation', luta);
+    addEventListener('deviceorientation', luta);
+  };
+  if (matchMedia('(pointer: coarse)').matches && 'DeviceOrientationEvent' in window) {
+    lyssna();
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      // iPhone lämnar ut lutningen först efter ett tryck. Knappen visas bara om inget har kommit
+      setTimeout(() => { knapp.hidden = noll !== null; }, 1500);
+      knapp.addEventListener('click', async () => {
+        try { if (await DeviceOrientationEvent.requestPermission() === 'granted') lyssna(); } catch { /* nekad */ }
+        knapp.hidden = true;
+      });
+    }
+  }
 
   // Spelas när toppen kommer i bild, och igen om man scrollar tillbaka
   new IntersectionObserver(([e]) => {
