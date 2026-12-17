@@ -1,0 +1,152 @@
+/* Alex Mät & Utsättning. Färgerna styrs här: */
+:root {
+  --marin: #182152;
+  --rod: #DC2226;
+  --ljus: #EDEFF6;
+  --text: #3D4466;
+  --linje: #C9CEDF;
+  --rubrik: "Familjen Grotesk", "Segoe UI", Arial, sans-serif;
+  --brod: Figtree, "Segoe UI", Arial, sans-serif;
+  --sida: max(clamp(20px, 4vw, 40px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+@font-face { font-family: "Familjen Grotesk"; src: url("typsnitt/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Figtree; src: url("typsnitt/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ljus); color: var(--marin); font: 17px/1.55 var(--brod); overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--rubrik); font-weight: 700; }
+h1 { font-size: clamp(46px, 9vw, 116px); line-height: .94; letter-spacing: -.035em; text-wrap: balance; }
+h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+h3 { font-size: 23px; line-height: 1.2; }
+a { color: inherit; }
+a:hover { color: #B5161B; }
+:focus-visible { outline: 3px solid #2F6BFF; outline-offset: 3px; }
+.inre { max-width: 1280px; margin-inline: auto; padding-inline: var(--sida); }
+.sektion { padding-block: clamp(64px, 8vw, 112px); display: grid; gap: clamp(32px, 4vw, 56px); }
+.vit { background: #fff; }
+.hoppa { position: absolute; left: -999px; }
+.hoppa:focus { left: 16px; top: 16px; z-index: 5; background: #fff; padding: 12px 16px; }
+
+/* Knappar */
+.knapp { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border: 2px solid var(--rod); border-radius: 6px; background: var(--rod); color: #fff; font: 600 17px var(--brod); text-decoration: none; cursor: pointer; }
+.knapp:hover { background: #B5161B; border-color: #B5161B; color: #fff; }
+.knapp.ram { background: transparent; border-color: var(--marin); color: var(--marin); }
+.knapp.ram:hover { background: var(--marin); color: #fff; }
+.knapp:disabled { opacity: .6; cursor: wait; }
+
+/* Sidhuvud */
+.topp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; padding-block: 18px; }
+header { position: absolute; inset: 0 0 auto; z-index: 4; color: #fff; }
+header a:hover { color: #FFB3B5; }
+.logga img { width: auto; height: clamp(50px, 5vw, 64px); }
+.meny { display: flex; align-items: center; gap: 30px; font-weight: 500; }
+.meny a { padding: 10px 0; text-decoration: none; }
+.meny .offert { padding: 11px 20px; border-radius: 6px; background: #fff; color: var(--marin); }
+.meny .offert:hover { background: var(--rod); color: #fff; }
+.menyknapp { display: none; min-height: 44px; padding: 0 16px; border: 2px solid #fff; border-radius: 6px; background: none; color: #fff; font: 600 16px var(--brod); cursor: pointer; }
+
+/* Start: suddigt foto i mörkblå ton. Siktet är ett fönster där samma foto är skarpt.
+   --x och --y är siktets mitt, --d dess diameter. Rörelsen styrs i skript.js */
+.hero { --x: 57%; --y: 50%; --d: min(43vw, 620px); --pos: 50% 42%; position: relative; overflow: hidden; background: var(--marin); color: #fff; }
+.hero .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
+.ton, .skugga, .fonster { position: absolute; inset: 0; }
+.ton { background: rgb(24 33 82 / .6); }
+.fonster { clip-path: circle(calc(var(--d) / 2) at calc(var(--x) + var(--dx, 0%)) calc(var(--y) + var(--dy, 0%))); }
+.fonster::after { content: ""; position: absolute; inset: 0; background: rgb(24 33 82 / .2); }
+.sikte { position: absolute; left: calc(var(--x) + var(--dx, 0%)); top: calc(var(--y) + var(--dy, 0%)); width: calc(var(--d) * 800 / 524); height: auto; max-width: none; aspect-ratio: 1; transform: translate(-50%, -50%); overflow: visible; opacity: .62; }
+.skugga { background: linear-gradient(rgb(24 33 82 / .55), rgb(24 33 82 / 0) 24%, rgb(24 33 82 / .12) 45%, rgb(24 33 82 / .82) 82%, var(--marin)); }
+.start { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 26px 56px; min-height: clamp(560px, 54vw, 800px); padding-block: 130px clamp(36px, 4.5vw, 64px); }
+.start h1 { flex: 999 1 min(100%, 6.3em); max-width: 8em; font-size: clamp(48px, 9vw, 122px); }
+.start > div { flex: 1 1 280px; display: grid; gap: 22px; max-width: 440px; font-size: 19px; line-height: 1.5; }
+.hero .knapp.ram { border-color: #fff; color: #fff; }
+.hero .knapp.ram:hover { background: #fff; color: var(--marin); }
+.knappar { display: flex; flex-wrap: wrap; gap: 12px; }
+.fakta { background: var(--marin); color: #fff; font-size: 18px; margin-top: -1px; }
+.fakta .inre { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px 40px; padding-block: 32px 44px; }
+.fakta strong { font-weight: 600; }
+
+/* Tjänster */
+.tjanster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px 32px; }
+.tjanster > div { display: grid; gap: 10px; align-content: start; color: var(--text); }
+.tjanster h3 { color: var(--marin); }
+.tjanster .fraga { align-content: space-between; gap: 18px; padding: 24px; border-radius: 6px; background: var(--rod); color: #fff; }
+.fraga h3 { color: #fff; }
+.fraga a { padding: 8px 0; font-weight: 600; }
+.fraga a:hover { color: #fff; text-decoration: none; }
+
+/* Projekt */
+.projekttopp { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 48px; color: var(--text); }
+.projekttopp h2 { color: var(--marin); }
+.projekttopp p { max-width: 44ch; }
+.projekt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+.projekt article { display: grid; gap: 14px; align-content: start; color: var(--text); }
+.projekt .stor { grid-column: 1 / -1; }
+.projekt h3 { font-size: 28px; line-height: 1.15; color: var(--marin); }
+.projekt p { max-width: 60ch; }
+.projekt img { width: 100%; height: clamp(220px, 26vw, 340px); object-fit: cover; border-radius: 6px; }
+.projekt .stor img { height: clamp(230px, 31vw, 410px); object-position: 85% 50%; }
+.lista { border-bottom: 2px solid var(--marin); }
+details { border-top: 2px solid var(--marin); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding-block: 14px; font: 600 clamp(20px, 2.2vw, 26px)/1.2 var(--rubrik); cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 20px; height: 20px; background: linear-gradient(currentColor 0 0) center / 100% 2.5px no-repeat, linear-gradient(currentColor 0 0) center / 2.5px 100% no-repeat; }
+details[open] summary::after { background-size: 100% 2.5px, 0 0; }
+details p { max-width: 68ch; padding: 0 44px 24px 0; color: var(--text); }
+
+/* Företaget */
+.om .foto { flex: 0 0 auto; width: min(100%, 300px); aspect-ratio: 3 / 4; height: auto; object-fit: cover; border-radius: 6px; }
+.om { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 36px 64px; }
+.om > div { flex: 3 1 min(100%, 380px); display: grid; gap: 24px; font-size: 20px; }
+.om > div p { max-width: 56ch; }
+.namn { display: flex; align-items: center; gap: 22px; }
+.namn img { flex: none; width: 112px; height: 140px; object-fit: cover; border-radius: 6px; }
+.om ul { flex: 2 1 min(100%, 280px); padding: 0; list-style: none; font-weight: 500; border-bottom: 1px solid var(--linje); }
+.om li { padding: 12px 0; border-top: 1px solid var(--linje); }
+.metoder { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px 40px; color: var(--text); }
+.metoder h3 { margin-bottom: 8px; color: var(--marin); }
+
+/* Kontakt */
+.kontakt { background: var(--marin); color: #fff; }
+.kontakt a:hover { color: #FFB3B5; }
+.kontakt .sektion { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 72px; align-items: start; }
+.uppgifter { display: grid; gap: 24px; color: #D8DCEC; }
+.uppgifter h2, .uppgifter a { color: #fff; }
+.uppgifter > p { max-width: 40ch; }
+.direkt { display: grid; gap: 4px; justify-items: start; font: 600 clamp(26px, 3vw, 34px)/1.5 var(--rubrik); }
+.karta { display: inline-block; padding: 10px 0; }
+address { font-style: normal; }
+form { display: grid; gap: 18px; justify-items: start; }
+form label { display: grid; gap: 6px; width: 100%; font-weight: 500; }
+.par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 18px; width: 100%; }
+input, textarea { width: 100%; min-height: 52px; padding: 12px 14px; border: 0; border-radius: 6px; background: #fff; color: var(--marin); font: 400 17px/1.5 var(--brod); }
+textarea { resize: vertical; }
+.falla { position: absolute; left: -9999px; }
+.liten { font-size: 15px; color: #BEC4DA; max-width: 60ch; }
+.svar { padding: 14px 16px; border-radius: 6px; background: #fff; color: var(--marin); font-weight: 500; }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 24px 32px; border-top: 1px solid #3B4580; color: #BEC4DA; font-size: 15px; }
+footer img { width: auto; height: 52px; }
+
+@media (max-width: 1150px) {
+  .hero { --y: 40%; --d: 38vw; }
+}
+@media (max-width: 780px) {
+  .js .menyknapp { display: block; }
+  .meny { flex-wrap: wrap; gap: 0 24px; }
+  .js .meny { display: none; }
+  .js .meny.oppen { display: grid; flex-basis: 100%; gap: 0; padding-top: 14px; font: 600 26px var(--rubrik); }
+  .js header:has(.oppen) { background: var(--marin); }
+  .js .meny a { padding: 12px 0; border-top: 1px solid #3B4580; }
+  .js .meny .offert { background: none; color: inherit; border-radius: 0; }
+  .hero { --x: 56%; --y: 250px; --d: min(74vw, 340px); --pos: 61% 50%; }
+  .hero .foto { height: 560px; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .skugga { background: linear-gradient(rgb(24 33 82 / .55), rgb(24 33 82 / 0) 130px 370px, rgb(24 33 82 / .96) 440px, var(--marin)); }
+  .start { min-height: 0; padding-top: calc(min(74vw, 340px) / 2 + 270px); }
+  .om .foto { width: 100%; aspect-ratio: 1; object-position: 50% 30%; }
+  .projekt, .kontakt .sektion { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
