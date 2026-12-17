@@ -50,7 +50,7 @@ header a:hover { color: #FFB3B5; }
 
 /* Start: suddigt foto i mörkblå ton. Siktet är ett fönster där samma foto är skarpt.
    --x och --y är siktets mitt, --d dess diameter. Rörelsen styrs i skript.js */
-.hero { --x: 57%; --y: 50%; --d: min(43vw, 620px); --pos: 50% 42%; position: relative; overflow: hidden; background: var(--marin); color: #fff; }
+.hero { --x: 57%; --y: 50%; --d: min(43vw, 620px); --pos: 0 50%; position: relative; overflow: hidden; background: var(--marin); color: #fff; }
 .hero .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
 .ton, .skugga, .fonster { position: absolute; inset: 0; }
 .ton { background: rgb(24 33 82 / .6); }
@@ -142,7 +142,7 @@ footer img { width: auto; height: 52px; }
   .js header:has(.oppen) { background: var(--marin); }
   .js .meny a { padding: 12px 0; border-top: 1px solid #3B4580; }
   .js .meny .offert { background: none; color: inherit; border-radius: 0; }
-  .hero { --x: 56%; --y: 250px; --d: min(74vw, 340px); --pos: 61% 50%; }
+  .hero { --x: 56%; --y: 250px; --d: min(74vw, 340px); --pos: 30% 50%; }
   .hero .foto { height: 560px; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
   .skugga { background: linear-gradient(rgb(24 33 82 / .55), rgb(24 33 82 / 0) 130px 370px, rgb(24 33 82 / .96) 440px, var(--marin)); }
   .start { min-height: 0; padding-top: calc(min(74vw, 340px) / 2 + 270px); }
